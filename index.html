@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রসের হারি | মিষ্টির দোকান | কুশিয়ারা, বন্দর, নারায়ণগঞ্জ</title>
+    <meta name="description" content="রসের হারি — জমজম সুপার মার্কেট, কুশিয়ারা, সুতারপাড়া, বন্দর, নারায়ণগঞ্জে বিভিন্ন ধরনের সুস্বাদু মিষ্টি, দই ও বিশেষ মিষ্টান্নের ঠিকানা।">
+    
+    <!-- Google Fonts: Noto Serif Bengali (for Headings) & Noto Sans Bengali (for Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6b0f1a', // Deep Burgundy / Maroon
+                        primaryDark: '#4a0a11',
+                        gold: '#c5a059', // Luxury Gold
+                        goldHover: '#dfb768',
+                        cream: '#fdfbf7', // Warm Cream / Ivory
+                        creamDark: '#f3eee4',
+                        dark: '#2d1b15', // Dark Chocolate Brown
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans Bengali"', 'sans-serif'],
+                        serif: ['"Noto Serif Bengali"', 'serif'],
+                    },
+                    boxShadow: {
+                        'premium': '0 10px 30px -10px rgba(107, 15, 26, 0.1)',
+                        'premium-hover': '0 20px 40px -15px rgba(197, 160, 89, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        body { background-color: #fdfbf7; color: #2d1b15; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #fdfbf7; }
+        ::-webkit-scrollbar-thumb { background: #c5a059; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6b0f1a; }
+
+        /* Utilities */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #c5a059, #e6c887, #c5a059);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c5a059' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Image hover effect */
+        .img-zoom-container { overflow: hidden; }
+        .img-zoom-container img { transition: transform 0.5s ease; }
+        .group:hover .img-zoom-container img { transform: scale(1.1); }
+
+        /* Lightbox */
+        #lightbox { transition: opacity 0.3s ease; }
+        #lightbox.hidden { opacity: 0; pointer-events: none; }
+        #lightbox:not(.hidden) { opacity: 1; pointer-events: auto; }
+    </style>
+
+    <!-- LocalBusiness SEO Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FoodEstablishment",
+      "name": "রসের হারি",
+      "image": "./image_2c4b4b.jpg", 
+      "@id": "",
+      "url": "",
+      "telephone": "01831059341",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "জমজম সুপার মার্কেট, কুশিয়ারা, সুতারপাড়া",
+        "addressLocality": "বন্দর",
+        "addressRegion": "নারায়ণগঞ্জ",
+        "addressCountry": "BD"
+      },
+      "slogan": "মিষ্টির স্বাদে, সম্পর্কের মায়ায়"
+    }
+    </script>
+</head>
+<body class="antialiased selection:bg-gold selection:text-white flex flex-col min-h-screen">
+
+    <!-- 1. STICKY NAVIGATION -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-cream/95 backdrop-blur-md shadow-sm py-4">
+        <div class="container mx-auto px-4 lg:px-8 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <!-- NOTE: Replace the image src below with your actual Logo image path -->
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-gold border-2 border-gold group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-cookie-bite"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif font-bold text-xl md:text-2xl text-primary leading-none">রসের হারি</span>
+                    <span class="text-[10px] md:text-xs text-gold font-medium mt-1">মিষ্টির স্বাদে, সম্পর্কের মায়ায়</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center gap-8 font-medium">
+                <a href="#home" class="text-dark hover:text-primary transition-colors">হোম</a>
+                <a href="#sweets" class="text-dark hover:text-primary transition-colors">আমাদের মিষ্টি</a>
+                <a href="#about" class="text-dark hover:text-primary transition-colors">আমাদের সম্পর্কে</a>
+                <a href="#gallery" class="text-dark hover:text-primary transition-colors">গ্যালারি</a>
+                <a href="#location" class="text-dark hover:text-primary transition-colors">যোগাযোগ</a>
+            </div>
+
+            <!-- WhatsApp Button (Desktop) -->
+            <a href="https://wa.me/8801831059341" target="_blank" class="hidden lg:flex items-center gap-2 bg-primary hover:bg-primaryDark text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-md hover:shadow-lg border border-primary hover:border-gold">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                WhatsApp অর্ডার
+            </a>
+
+            <!-- Mobile Hamburger -->
+            <button id="mobile-menu-btn" class="lg:hidden text-primary text-2xl p-2 focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream border-t border-creamDark absolute w-full shadow-lg">
+            <div class="flex flex-col px-6 py-4 space-y-4 font-medium text-center">
+                <a href="#home" class="text-dark hover:text-primary py-2 border-b border-creamDark">হোম</a>
+                <a href="#sweets" class="text-dark hover:text-primary py-2 border-b border-creamDark">আমাদের মিষ্টি</a>
+                <a href="#about" class="text-dark hover:text-primary py-2 border-b border-creamDark">আমাদের সম্পর্কে</a>
+                <a href="#gallery" class="text-dark hover:text-primary py-2 border-b border-creamDark">গ্যালারি</a>
+                <a href="#location" class="text-dark hover:text-primary py-2 border-b border-creamDark">যোগাযোগ</a>
+                <a href="https://wa.me/8801831059341" target="_blank" class="bg-primary text-white py-3 rounded-full mt-2 inline-flex justify-center items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp অর্ডার
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-primary overflow-hidden flex items-center min-h-[90vh]">
+        <!-- Background Image overlay -->
+        <!-- NOTE: Replace this image with your actual Storefront Banner or premium hero image -->
+        <div class="absolute inset-0 z-0 opacity-20">
+            <img src="./image_2c4e72.jpg" alt="Premium Bengali Sweets Background" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 z-0 bg-gradient-to-r from-primary via-primary/90 to-transparent"></div>
+
+        <div class="container mx-auto px-4 lg:px-8 relative z-10 flex flex-col lg:flex-row items-center">
+            <div class="w-full lg:w-3/5 text-center lg:text-left">
+                <span class="inline-block py-1 px-3 rounded-full bg-gold/20 text-gold border border-gold/30 text-sm font-semibold mb-6">
+                    প্রিমিয়াম বাঙালি মিষ্টি
+                </span>
+                <h1 class="text-5xl md:text-7xl font-serif font-bold text-white mb-4 leading-tight">
+                    রসের <span class="text-gold">হারি</span>
+                </h1>
+                <h2 class="text-2xl md:text-3xl text-cream mb-6 font-serif">
+                    মিষ্টির স্বাদে, সম্পর্কের মায়ায়
+                </h2>
+                <p class="text-lg text-cream/80 mb-10 max-w-lg mx-auto lg:mx-0">
+                    স্বাদে ঐতিহ্য, ভালোবাসায় পরিপূর্ণ। আমাদের প্রতিটি মিষ্টি তৈরি হয় বিশুদ্ধতা, যত্ন ও আভিজাত্যের ছোঁয়ায়।
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="https://wa.me/8801831059341" target="_blank" class="bg-gold hover:bg-goldHover text-dark font-bold px-8 py-4 rounded-full transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        WhatsApp-এ অর্ডার করুন
+                    </a>
+                    <a href="#sweets" class="bg-transparent hover:bg-white/10 text-white border border-white/30 hover:border-white px-8 py-4 rounded-full transition-all font-medium flex items-center justify-center">
+                        মিষ্টি দেখুন
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hidden lg:block w-full lg:w-2/5 relative mt-12 lg:mt-0">
+                <!-- Decorative Element -->
+                <div class="absolute inset-0 bg-gold rounded-full opacity-20 blur-3xl scale-150"></div>
+                <!-- Placeholder for Hero Image (Use your best product photo here) -->
+                <img src="./image_2c4b4b.jpg" alt="Premium Sweet Assortment" class="relative z-10 rounded-2xl shadow-2xl border-4 border-gold/30 rotate-3 hover:rotate-0 transition-transform duration-500">
+            </div>
+        </div>
+        
+        <!-- Wave shape divider -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0]">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-full h-[50px] md:h-[80px]">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,119.21,200.73,115.1,241.68,112.7,281.82,103.55,321.39,56.44Z" fill="#fdfbf7"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 5. BEST SELLING SECTION (Featured) -->
+    <section class="py-20 bg-cream bg-pattern">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gold font-bold tracking-wider text-sm uppercase">বিশেষ আয়োজন</span>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-primary mt-2 mb-4">আজকের পছন্দ</h2>
+                <div class="h-1 w-20 bg-gold mx-auto rounded-full"></div>
+                <p class="text-dark/70 mt-4 text-lg">বিশেষভাবে সাজানো কিছু পছন্দের মিষ্টি</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Featured Item 1 -->
+                <div class="group bg-white rounded-2xl shadow-premium hover:shadow-premium-hover transition-all duration-300 border border-creamDark overflow-hidden text-center relative flex flex-col h-full">
+                    <div class="absolute top-4 right-4 bg-gold text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow-md">জনপ্রিয়</div>
+                    <div class="img-zoom-container h-56 w-full">
+                        <!-- Replace with real 'মালাই চপ' image -->
+                        <img src="./image_2c478a.jpg" alt="মালাই চপ" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-serif font-bold text-primary mb-2">মালাই চপ</h3>
+                        <p class="text-dark/60 text-sm mb-4 flex-grow">দুধের খাঁটি মালাই দিয়ে তৈরি নরম ও সুস্বাদু চপ।</p>
+                        <a href="https://wa.me/8801831059341" target="_blank" class="inline-block bg-cream border border-gold text-primary hover:bg-primary hover:text-white px-4 py-2 rounded-full text-sm font-semibold transition-colors mt-auto">
+                            অর্ডার করতে WhatsApp করুন
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Featured Item 2 -->
+                <div class="group bg-white rounded-2xl shadow-premium hover:shadow-premium-hover transition-all duration-300 border border-creamDark overflow-hidden text-center relative flex flex-col h-full">
+                    <div class="img-zoom-container h-56 w-full">
+                        <!-- Replace with real 'কালো জাম' image -->
+                        <img src="./image_2c47cc.jpg" alt="কালো জাম" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-serif font-bold text-primary mb-2">কালো জাম</h3>
+                        <p class="text-dark/60 text-sm mb-4 flex-grow">রসে ভরা, নরম তুলতুলে ঐতিহ্যবাহী কালো জাম।</p>
+                        <a href="https://wa.me/8801831059341" target="_blank" class="inline-block bg-cream border border-gold text-primary hover:bg-primary hover:text-white px-4 py-2 rounded-full text-sm font-semibold transition-colors mt-auto">
+                            অর্ডার করতে WhatsApp করুন
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Featured Item 3 -->
+                <div class="group bg-white rounded-2xl shadow-premium hover:shadow-premium-hover transition-all duration-300 border border-creamDark overflow-hidden text-center relative flex flex-col h-full">
+                    <div class="img-zoom-container h-56 w-full">
+                        <!-- Replace with real 'সানা মিষ্টি' image -->
+                        <img src="./image_2c4767.jpg" alt="সানা মিষ্টি" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-serif font-bold text-primary mb-2">সানা মিষ্টি</h3>
+                        <p class="text-dark/60 text-sm mb-4 flex-grow">খাঁটি ছানার তৈরি জিভে জল আনা বিশেষ মিষ্টি।</p>
+                        <a href="https://wa.me/8801831059341" target="_blank" class="inline-block bg-cream border border-gold text-primary hover:bg-primary hover:text-white px-4 py-2 rounded-full text-sm font-semibold transition-colors mt-auto">
+                            অর্ডার করতে WhatsApp করুন
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Featured Item 4 -->
+                <div class="group bg-white rounded-2xl shadow-premium hover:shadow-premium-hover transition-all duration-300 border border-creamDark overflow-hidden text-center relative flex flex-col h-full">
+                    <div class="img-zoom-container h-56 w-full">
+                        <!-- Replace with real 'সর মালাই' image -->
+                        <img src="./image_2c4b4b.jpg" alt="সর মালাই" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-serif font-bold text-primary mb-2">সর মালাই</h3>
+                        <p class="text-dark/60 text-sm mb-4 flex-grow">দুধের ঘন সর ও সুমিষ্ট রসের অপূর্ব মেলবন্ধন।</p>
+                        <a href="https://wa.me/8801831059341" target="_blank" class="inline-block bg-cream border border-gold text-primary hover:bg-primary hover:text-white px-4 py-2 rounded-full text-sm font-semibold transition-colors mt-auto">
+                            অর্ডার করতে WhatsApp করুন
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. OUR SWEETS SECTION -->
+    <section id="sweets" class="py-24 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gold font-bold tracking-wider text-sm uppercase">মিষ্টির সম্ভার</span>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-primary mt-2 mb-4">আমাদের মিষ্টি</h2>
+                <div class="h-1 w-20 bg-gold mx-auto rounded-full mb-6"></div>
+                <p class="text-dark/70 text-lg max-w-2xl mx-auto">প্রিয় মানুষের সঙ্গে আনন্দ ভাগ করে নিতে বেছে নিন আপনার পছন্দের মিষ্টি।</p>
+            </div>
+
+            <!-- Sweets Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Product 1 -->
+                <div class="group bg-cream rounded-xl p-4 shadow-sm border border-creamDark hover:shadow-lg hover:-translate-y-1 transition-all flex items-center gap-4">
+                    <div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 border-2 border-gold/20">
+                        <img src="./image_2c4767.jpg" alt="সানা মিষ্টি" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="font-serif font-bold text-lg text-primary">সানা মিষ্টি</h3>
+                        <p class="text-xs text-dark/50 mt-1 mb-2">মূল্য জানতে WhatsApp করুন</p>
+                        <a href="https://wa.me/8801831059341" target="_blank" class="text-xs font-semibold text-gold hover:text-primary flex items-center gap-1 transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i> অর্ডার
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="group bg-cream rounded-xl p-4 shadow-sm border border-creamDark hover:shadow-lg hover:-translate-y-1 transition-all flex items-center gap-4">
+                    <div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 border-2 border-gold/20">
+                        <img src="./image_2c478a.jpg" alt="মালাই চপ" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="font-serif font-bold text-lg text-primary">মালাই চপ</h3>
+                        <p class="text-xs text-dark/50 mt-1 mb-2">মূল্য জানতে WhatsApp করুন</p>
+                        <a href="https://wa.me/8801831059341" target="_blank" class="text-xs font-semibold text-gold hover:text-primary flex items-center gap-1 transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i> অর্ডার
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="group bg-cream rounded-xl p-4 shadow-sm border border-creamDark hover:shadow-lg hover:-translate-y-1 transition-all flex items-center gap-4">
+                    <div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 border-2 border-gold/20">
+                        <img src="./image_2c47cc.jpg" alt="কালো জাম" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="font-serif font-bold text-lg text-primary">কালো জাম</h3>
+                        <p class="text-xs text-dark/50 mt-1 mb-2">মূল্য জানতে WhatsApp করুন</p>
+                        <a href="https://wa.me/8801831059341" target="_blank" class="text-xs font-semibold text-gold hover:text-primary flex items-center gap-1 transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i> অর্ডার
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="group bg-cream rounded-xl p-4 shadow-sm border border-creamDark hover:shadow-lg hover:-translate-y-1 transition-all flex items-center gap-4">
+                    <div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 border-2 border-gold/20">
+                        <img src="./image_2c4a95.jpg" alt="দই" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="font-serif font-bold text-lg text-primary">দই</h3>
+                        <p class="text-xs text-dark/50 mt-1 mb-2">মূল্য জানতে WhatsApp করুন</p>
+                        <a href="https://wa.me/8801831059341" target="_blank" class="text-xs font-semibold text-gold hover:text-primary flex items-center gap-1 transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i> অর্ডার
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="group bg-cream rounded-xl p-4 shadow-sm border border-creamDark hover:shadow-lg hover:-translate-y-1 transition-all flex items-center gap-4">
+                    <div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 border-2 border-gold/20">
+                        <img src="./image_2c4af1.jpg" alt="পন্স" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="font-serif font-bold text-lg text-primary">পন্স</h3>
+                        <p class="text-xs text-dark/50 mt-1 mb-2">মূল্য জানতে WhatsApp করুন</p>
+                        <a href="https://wa.me/8801831059341" target="_blank" class="text-xs font-semibold text-gold hover:text-primary flex items-center gap-1 transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i> অর্ডার
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="group bg-cream rounded-xl p-4 shadow-sm border border-creamDark hover:shadow-lg hover:-translate-y-1 transition-all flex items-center gap-4">
+                    <div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 border-2 border-gold/20">
+                        <img src="./image_2c4b4b.jpg" alt="সর মালাই" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="font-serif font-bold text-lg text-primary">সর মালাই</h3>
+                        <p class="text-xs text-dark/50 mt-1 mb-2">মূল্য জানতে WhatsApp করুন</p>
+                        <a href="https://wa.me/8801831059341" target="_blank" class="text-xs font-semibold text-gold hover:text-primary flex items-center gap-1 transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i> অর্ডার
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="group bg-cream rounded-xl p-4 shadow-sm border border-creamDark hover:shadow-lg hover:-translate-y-1 transition-all flex items-center gap-4">
+                    <div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 border-2 border-gold/20">
+                        <img src="./image_2c4b89.jpg" alt="ক্ষীর চপ" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="font-serif font-bold text-lg text-primary">ক্ষীর চপ</h3>
+                        <p class="text-xs text-dark/50 mt-1 mb-2">মূল্য জানতে WhatsApp করুন</p>
+                        <a href="https://wa.me/8801831059341" target="_blank" class="text-xs font-semibold text-gold hover:text-primary flex items-center gap-1 transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i> অর্ডার
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="group bg-cream rounded-xl p-4 shadow-sm border border-creamDark hover:shadow-lg hover:-translate-y-1 transition-all flex items-center gap-4">
+                    <div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 border-2 border-gold/20">
+                        <img src="./image_2c4e72.jpg" alt="হীরজাম" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="font-serif font-bold text-lg text-primary">হীরজাম</h3>
+                        <p class="text-xs text-dark/50 mt-1 mb-2">মূল্য জানতে WhatsApp করুন</p>
+                        <a href="https://wa.me/8801831059341" target="_blank" class="text-xs font-semibold text-gold hover:text-primary flex items-center gap-1 transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i> অর্ডার
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. WHY CHOOSE US -->
+    <section class="py-20 bg-primaryDark text-white relative">
+        <div class="absolute inset-0 bg-pattern opacity-10"></div>
+        <div class="container mx-auto px-4 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <div class="text-center p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:-translate-y-2 transition-transform">
+                    <div class="w-16 h-16 mx-auto bg-gold text-dark rounded-full flex items-center justify-center text-3xl mb-4">
+                        <i class="fa-solid fa-cookie"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-2">তাজা মিষ্টি</h3>
+                    <p class="text-cream/70 text-sm">প্রতিদিনের মিষ্টির আনন্দ উপভোগ করুন।</p>
+                </div>
+
+                <div class="text-center p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:-translate-y-2 transition-transform">
+                    <div class="w-16 h-16 mx-auto bg-gold text-dark rounded-full flex items-center justify-center text-3xl mb-4">
+                        <i class="fa-solid fa-hands-holding"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-2">যত্নসহকারে প্রস্তুত</h3>
+                    <p class="text-cream/70 text-sm">প্রতিটি পণ্যে পরিচ্ছন্নতা ও যত্নকে গুরুত্ব দেওয়া হয়।</p>
+                </div>
+
+                <div class="text-center p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:-translate-y-2 transition-transform">
+                    <div class="w-16 h-16 mx-auto bg-gold text-dark rounded-full flex items-center justify-center text-3xl mb-4">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-2">ভালোবাসার স্বাদ</h3>
+                    <p class="text-cream/70 text-sm">প্রিয় মানুষ ও পরিবারের আনন্দের জন্য।</p>
+                </div>
+
+                <div class="text-center p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:-translate-y-2 transition-transform">
+                    <div class="w-16 h-16 mx-auto bg-gold text-dark rounded-full flex items-center justify-center text-3xl mb-4">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-2">বিশেষ আয়োজন</h3>
+                    <p class="text-cream/70 text-sm">বিভিন্ন অনুষ্ঠান ও আপ্যায়নের জন্য মিষ্টি।</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. ABOUT RASER HARI -->
+    <section id="about" class="py-24 bg-cream">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="w-full lg:w-1/2">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gold rounded-2xl translate-x-4 translate-y-4"></div>
+                        <!-- NOTE: You can replace this with a picture of the storefront or owner -->
+                        <img src="./image_2c4a95.jpg" alt="দোকানের ছবি" class="relative z-10 w-full rounded-2xl shadow-xl border-4 border-white">
+                    </div>
+                </div>
+                <div class="w-full lg:w-1/2">
+                    <span class="text-gold font-bold tracking-wider text-sm uppercase">আমাদের গল্প</span>
+                    <h2 class="text-4xl font-serif font-bold text-primary mt-2 mb-6">রসের হারি সম্পর্কে</h2>
+                    <p class="text-dark/80 text-lg leading-relaxed mb-6">
+                        রসের হারি হলো জমজম সুপার মার্কেট, কুশিয়ারা, সুতারপাড়া, বন্দর, নারায়ণগঞ্জে অবস্থিত একটি মিষ্টির দোকান। আমাদের লক্ষ্য হলো ঐতিহ্যবাহী মিষ্টির স্বাদকে সুন্দর পরিবেশন ও আন্তরিকতার মাধ্যমে গ্রাহকদের কাছে পৌঁছে দেওয়া।
+                    </p>
+                    <div class="bg-white p-6 rounded-xl border-l-4 border-gold shadow-sm inline-block">
+                        <p class="text-sm text-dark/60 mb-1">প্রোপ্রাইটর:</p>
+                        <p class="font-serif font-bold text-xl text-primary">নাজমুল হাসান লিটন</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. PHOTO GALLERY -->
+    <section id="gallery" class="py-24 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gold font-bold tracking-wider text-sm uppercase">চিত্রশালা</span>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-primary mt-2 mb-4">গ্যালারি</h2>
+                <div class="h-1 w-20 bg-gold mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Masonry Grid Layout for Gallery -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="overflow-hidden rounded-xl cursor-pointer group h-48 md:h-64" onclick="openLightbox(this.querySelector('img').src)">
+                    <img src="./image_2c4767.jpg" alt="গ্যালারি ছবি" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-xl cursor-pointer group h-48 md:h-64" onclick="openLightbox(this.querySelector('img').src)">
+                    <img src="./image_2c478a.jpg" alt="গ্যালারি ছবি" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-xl cursor-pointer group h-48 md:h-64" onclick="openLightbox(this.querySelector('img').src)">
+                    <img src="./image_2c47cc.jpg" alt="গ্যালারি ছবি" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-xl cursor-pointer group h-48 md:h-64" onclick="openLightbox(this.querySelector('img').src)">
+                    <img src="./image_2c4af1.jpg" alt="গ্যালারি ছবি" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-xl cursor-pointer group h-48 md:h-64" onclick="openLightbox(this.querySelector('img').src)">
+                    <img src="./image_2c4a95.jpg" alt="গ্যালারি ছবি" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-xl cursor-pointer group h-48 md:h-64" onclick="openLightbox(this.querySelector('img').src)">
+                    <img src="./image_2c4e72.jpg" alt="গ্যালারি ছবি" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="hidden fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-4xl hover:text-gold transition-colors">
+            <i class="fa-solid fa-times"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Zoomed image" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl">
+    </div>
+
+    <!-- 9. CUSTOMER EXPERIENCE (Facebook Redirect) -->
+    <section class="py-20 bg-creamDark relative overflow-hidden">
+        <div class="absolute -left-10 top-10 text-gold opacity-10 text-9xl">
+            <i class="fa-solid fa-quote-left"></i>
+        </div>
+        <div class="container mx-auto px-4 lg:px-8 text-center relative z-10">
+            <h2 class="text-3xl md:text-4xl font-serif font-bold text-primary mb-4">আপনার অভিজ্ঞতা আমাদের কাছে গুরুত্বপূর্ণ</h2>
+            <p class="text-dark/70 text-lg mb-8 max-w-2xl mx-auto">আমরা সবসময় আমাদের গ্রাহকদের মতামতকে মূল্য দিই। আপনার মিষ্টির অভিজ্ঞতা কেমন ছিল তা আমাদের সাথে শেয়ার করুন।</p>
+            <a href="https://www.facebook.com/share/1SUY8TceAp/" target="_blank" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-bold transition-all shadow-lg hover:shadow-xl">
+                <i class="fa-brands fa-facebook text-xl"></i>
+                আপনার মতামত Facebook Page-এ জানান
+            </a>
+        </div>
+    </section>
+
+    <!-- 10. LOCATION SECTION -->
+    <section id="location" class="py-24 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-12 bg-cream rounded-3xl p-6 md:p-12 shadow-premium border border-creamDark">
+                
+                <div class="w-full lg:w-1/2 flex flex-col justify-center">
+                    <span class="text-gold font-bold tracking-wider text-sm uppercase mb-2">কোথায় পাবেন আমাদের</span>
+                    <h2 class="text-4xl font-serif font-bold text-primary mb-6">আমাদের ঠিকানা</h2>
+                    
+                    <div class="flex items-start gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg text-dark mb-1">জমজম সুপার মার্কেট</h4>
+                            <p class="text-dark/70">কুশিয়ারা, সুতারপাড়া,<br>বন্দর, নারায়ণগঞ্জ, বাংলাদেশ</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 mb-10">
+                        <div class="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg text-dark mb-1">যোগাযোগ</h4>
+                            <p class="text-dark/70 text-lg">01831059341</p>
+                        </div>
+                    </div>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Zamzam+Super+Market,+Kushiara,+Sutarpara,+Bandar,+Narayanganj" target="_blank" class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primaryDark text-white px-6 py-3 rounded-xl font-bold transition-all w-full sm:w-auto shadow-md">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        Google Maps-এ লোকেশন দেখুন
+                    </a>
+                </div>
+
+                <div class="w-full lg:w-1/2">
+                    <!-- Clean Map Placeholder -->
+                    <div class="w-full h-64 md:h-full min-h-[300px] bg-creamDark rounded-2xl border-2 border-dashed border-gold/40 flex flex-col items-center justify-center text-center p-6 relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-map-pattern opacity-20"></div> <!-- Optional pattern -->
+                        <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center text-primary text-4xl shadow-lg mb-4 z-10 group-hover:-translate-y-2 transition-transform">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                        <h4 class="font-serif font-bold text-xl text-primary z-10">রসের হারি</h4>
+                        <p class="text-dark/60 text-sm mt-2 z-10">জমজম সুপার মার্কেট, কুশিয়ারা</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. WHATSAPP & 12. FACEBOOK CALL TO ACTION -->
+    <section class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 items-center">
+                
+                <!-- WhatsApp Order CTA -->
+                <div class="bg-white/10 p-8 rounded-3xl border border-white/20 backdrop-blur-md text-center md:text-left flex flex-col items-center md:items-start h-full justify-between">
+                    <div>
+                        <h3 class="text-3xl font-serif font-bold mb-4">মিষ্টি নিতে আজই যোগাযোগ করুন</h3>
+                        <p class="text-cream/80 mb-8">আপনার পছন্দের মিষ্টি সম্পর্কে জানতে বা অর্ডার করতে আমাদের WhatsApp-এ যোগাযোগ করুন।</p>
+                    </div>
+                    <a href="https://wa.me/8801831059341" target="_blank" class="bg-[#25D366] hover:bg-[#1ebd5b] text-white px-8 py-4 rounded-full font-bold transition-all shadow-lg hover:shadow-xl flex items-center gap-3 text-lg w-full justify-center sm:w-auto">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        WhatsApp-এ যোগাযোগ করুন
+                    </a>
+                </div>
+
+                <!-- Facebook Page CTA -->
+                <div class="bg-white/10 p-8 rounded-3xl border border-white/20 backdrop-blur-md text-center md:text-left flex flex-col items-center md:items-start h-full justify-between">
+                    <div>
+                        <h3 class="text-3xl font-serif font-bold mb-4">আমাদের Facebook Page</h3>
+                        <p class="text-cream/80 mb-8">নতুন মিষ্টি, অফার ও আপডেট পেতে আমাদের Facebook Page-এ Follow করুন এবং যুক্ত থাকুন।</p>
+                    </div>
+                    <a href="https://www.facebook.com/share/1SUY8TceAp/" target="_blank" class="bg-white text-primary hover:bg-gold hover:text-dark px-8 py-4 rounded-full font-bold transition-all shadow-lg flex items-center gap-3 text-lg w-full justify-center sm:w-auto">
+                        <i class="fa-brands fa-facebook text-2xl"></i>
+                        Facebook Page দেখুন
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 13. FOOTER -->
+    <footer class="bg-primaryDark text-cream/80 pt-16 pb-8 border-t-[6px] border-gold">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                
+                <!-- Brand Info -->
+                <div class="col-span-1 md:col-span-2 lg:col-span-2">
+                    <a href="#" class="flex items-center gap-2 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary text-lg font-bold border-2 border-gold">
+                            <i class="fa-solid fa-cookie-bite"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-serif font-bold text-2xl text-white leading-none">রসের হারি</span>
+                        </div>
+                    </a>
+                    <p class="text-gold italic font-medium mb-6">মিষ্টির স্বাদে, সম্পর্কের মায়ায়</p>
+                    <p class="max-w-sm text-sm leading-relaxed">ঐতিহ্যবাহী স্বাদ আর আধুনিক সেবার এক অনন্য মেলবন্ধন। প্রতিদিনের আয়োজনে বা বিশেষ কোনো অনুষ্ঠানে, রসের হারি থাকুক আপনার মিষ্টিমুখের সঙ্গী।</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6 border-b border-gold/30 pb-2 inline-block">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="hover:text-gold transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-gold"></i> হোম</a></li>
+                        <li><a href="#sweets" class="hover:text-gold transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-gold"></i> আমাদের মিষ্টি</a></li>
+                        <li><a href="#about" class="hover:text-gold transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-gold"></i> আমাদের সম্পর্কে</a></li>
+                        <li><a href="#gallery" class="hover:text-gold transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-gold"></i> গ্যালারি</a></li>
+                        <li><a href="#location" class="hover:text-gold transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-gold"></i> যোগাযোগ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6 border-b border-gold/30 pb-2 inline-block">যোগাযোগ</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot mt-1 text-gold"></i>
+                            <span class="text-sm">জমজম সুপার মার্কেট, কুশিয়ারা, সুতারপাড়া, বন্দর, নারায়ণগঞ্জ</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-gold"></i>
+                            <a href="tel:01831059341" class="text-sm hover:text-white">01831059341</a>
+                        </li>
+                        <li class="flex items-center gap-3 pt-2">
+                            <a href="https://www.facebook.com/share/1SUY8TceAp/" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-dark transition-colors text-white">
+                                <i class="fa-brands fa-facebook-f"></i>
+                            </a>
+                            <a href="https://wa.me/8801831059341" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-dark transition-colors text-white">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/10 text-center text-sm text-cream/50 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p>&copy; 2026 রসের হারি. সর্বস্বত্ব সংরক্ষিত।</p>
+                <p>Designed for Raser Hari</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/8801831059341" target="_blank" class="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-2xl hover:scale-110 hover:bg-[#1ebd5b] transition-all z-50 group">
+        <i class="fa-brands fa-whatsapp"></i>
+        <!-- Tooltip -->
+        <span class="absolute right-16 top-1/2 -translate-y-1/2 bg-white text-dark text-sm font-bold py-1.5 px-3 rounded-lg shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap">
+            WhatsApp-এ যোগাযোগ করুন
+        </span>
+    </a>
+
+    <!-- Scripts for Interactions -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            if(menu.classList.contains('hidden')){
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Sticky Navbar Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow-md');
+                navbar.classList.remove('py-4', 'shadow-sm');
+            } else {
+                navbar.classList.add('py-4', 'shadow-sm');
+                navbar.classList.remove('py-2', 'shadow-md');
+            }
+        });
+
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(src) {
+            lightboxImg.src = src;
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+
+        // Close lightbox on clicking outside the image
+        lightbox.addEventListener('click', (e) => {
+            if(e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+        
+        // Close lightbox on Escape key
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
